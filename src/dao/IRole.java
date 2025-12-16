@@ -1,4 +1,7 @@
 package dao;
 
-public interface IRole {
+import entities.Role;
+
+public interface IRole extends Repository<Role>{
+
 }

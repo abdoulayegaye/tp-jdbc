@@ -10,5 +10,7 @@
     <orderEntry type="library" name="mysql-connector-j-8.2.0" level="project" />
     <orderEntry type="library" name="mysql-connector-j-8.2.0 (2)" level="project" />
     <orderEntry type="library" name="mysql-connector-j-8.2.0 (3)" level="project" />
+    <orderEntry type="library" name="bcrypt-0.10.2" level="project" />
+    <orderEntry type="library" name="jbcrypt-0.4" level="project" />
   </component>
 </module>
