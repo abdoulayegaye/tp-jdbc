@@ -57,16 +57,52 @@ public class RoleImpl implements IRole {
 
     @Override
     public Role getById(int id) {
-        return null;
+        Role role = null;
+        String sql = "SELECT * FROM roles WHERE id = ?";
+        try{
+            db.initPrepar(sql);
+            db.getPstm().setInt(1, id);
+            rs = db.executeSelect();
+            if (rs.next()){
+                role = new Role();
+                role.setId(rs.getInt(1));
+                role.setName(rs.getString("name"));
+                role.setDescription(rs.getString(3));
+            }
+            db.closeConnection();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return role;
     }
 
     @Override
     public int update(Role role) {
-        return 0;
+        String sql = "UPDATE roles SET name = ?, description = ? WHERE id = ?";
+        try{
+            db.initPrepar(sql);
+            db.getPstm().setString(1, role.getName());
+            db.getPstm().setString(2, role.getDescription());
+            db.getPstm().setInt(3, role.getId());
+            ok = db.executeMaj();
+            db.closeConnection();
+        }catch (Exception e){
+            e.printStackTrace();
+        }
+        return ok;
     }
 
     @Override
     public int delete(int id) {
-        return 0;
+        String sql = "DELETE FROM roles WHERE id = ?";
+        try{
+            db.initPrepar(sql);
+            db.getPstm().setInt(1, id);
+            ok = db.executeMaj();
+            db.closeConnection();
+        }catch (Exception e){
+            e.printStackTrace();
+        }
+        return ok;
     }
 }
