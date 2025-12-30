@@ -1,39 +1,36 @@
 package main;
 
 import dao.IRole;
+import dao.IUser;
 import dao.impl.RoleImpl;
+import dao.impl.UserImpl;
 import entities.Role;
+import entities.User;
 
 import java.util.List;
 
 public class Main {
     public static void main(String[] args) {
-        IRole roleDao = new RoleImpl();
-        /*Role role = new Role();
-        role.setName("ETUDIANT");
-        role.setDescription("Role Etudiant");
-        int ok = roleDao.add(role);
-        if (ok == 1)
-            System.out.println("Role crée avec succés");
-        else
-            System.out.println("Echec d'insertion");*/
-
-        List<Role> roles = roleDao.getAll();
-        for (Role role : roles) {
-            System.out.println(role);
+        IUser iUser = new UserImpl();
+        IRole iRole = new RoleImpl();
+        /*User user = new User();
+        user.setUsername("user1");
+        user.setPassword("passer");
+        user.setFirstname("user1");
+        user.setLastname("user1");
+        user.setRole(new Role());
+        int ok = iUser.add(user);
+        if(ok == 1){
+            System.out.println("insertion ok");
+        }*/
+        String nameRole = "user";
+        Role roleSearch = iRole.findById(nameRole);
+        if(roleSearch == null){
+            System.out.println("Role introuvable dans la BD");
+        }else {
+            for (User u : iUser.getUsersByRole(nameRole)) {
+                System.out.println(u);
+            }
         }
-
-        /*Role role = roleDao.getById(3);
-        role.setName("EMPLOYE");
-        role.setDescription("Role Employe");
-        int ok = roleDao.update(role);
-        if(ok == 1){
-            System.out.printf("Successfully updated role %s\n", role.getName());
-        }*/
-
-        /*int ok = roleDao.delete(3);
-        if(ok == 1){
-            System.out.printf("Successfully deleted role");
-        }*/
     }
 }

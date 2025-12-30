@@ -105,4 +105,25 @@ public class RoleImpl implements IRole {
         }
         return ok;
     }
+
+    @Override
+    public Role findById(String name) {
+        Role role = null;
+        String sql = "SELECT * FROM roles WHERE name LIKE ?";
+        try{
+            db.initPrepar(sql);
+            db.getPstm().setString(1, "%"+name+"%");
+            rs = db.executeSelect();
+            if (rs.next()){
+                role = new Role();
+                role.setId(rs.getInt("id"));
+                role.setName(rs.getString("name"));
+                role.setDescription(rs.getString("description"));
+            }
+            db.closeConnection();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return role;
+    }
 }
